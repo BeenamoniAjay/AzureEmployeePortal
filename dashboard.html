@@ -1,0 +1,62 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Azure Employee Portal{% endblock %}
+
+{% block content %}
+
+<h1>Dashboard</h1>
+<p>Welcome to the Employee Management Portal.</p>
+
+<div class="cards">
+
+    <div class="card">
+        <h3>Total Employees</h3>
+        <h1>{{ total_employees }}</h1>
+    </div>
+
+    <div class="card">
+        <h3>Total Departments</h3>
+        <h1>{{ total_departments }}</h1>
+    </div>
+
+</div>
+
+<div class="card">
+
+    <h2>Recent Employees</h2>
+
+    {% if recent_employees %}
+
+    <table>
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Department</th>
+        </tr>
+
+        {% for employee in recent_employees %}
+        <tr>
+            <td>{{ employee.name }}</td>
+            <td>{{ employee.email }}</td>
+            <td>{{ employee.department_name or 'Not assigned' }}</td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+    {% else %}
+
+    <p>No employees added yet.</p>
+
+    {% endif %}
+
+    <br>
+
+    <a href="/employees/add" class="button">
+        Add Employee
+    </a>
+
+</div>
+
+{% endblock %}

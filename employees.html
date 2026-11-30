@@ -1,0 +1,59 @@
+
+{% extends "base.html" %}
+
+{% block title %}Employees - Azure Employee Portal{% endblock %}
+
+{% block content %}
+
+<h1>Employee Management</h1>
+
+<p>View and manage company employees.</p>
+
+<a href="/employees/add" class="button">+ Add Employee</a>
+
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Phone</th>
+        <th>Department</th>
+        <th>Designation</th>
+        <th>Actions</th>
+    </tr>
+
+    {% for employee in employees %}
+    <tr>
+        <td>{{ employee.id }}</td>
+        <td>{{ employee.name }}</td>
+        <td>{{ employee.email }}</td>
+        <td>{{ employee.phone or '-' }}</td>
+        <td>{{ employee.department_name or '-' }}</td>
+        <td>{{ employee.designation or '-' }}</td>
+
+        <td>
+            <a href="/employees/edit/{{ employee.id }}">Edit</a>
+
+            <form method="POST"
+                  action="/employees/delete/{{ employee.id }}"
+                  style="display:inline;"
+                  onsubmit="return confirm('Delete this employee?');">
+
+                <button type="submit" class="button danger">
+                    Delete
+                </button>
+
+            </form>
+        </td>
+    </tr>
+    {% endfor %}
+
+    {% if not employees %}
+    <tr>
+        <td colspan="7">No employee records found.</td>
+    </tr>
+    {% endif %}
+
+</table>
+
+{% endblock %}

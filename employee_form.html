@@ -1,0 +1,68 @@
+
+{% extends "base.html" %}
+
+{% block title %}{{ page_title }} - Azure Employee Portal{% endblock %}
+
+{% block content %}
+
+<h1>{{ page_title }}</h1>
+
+<div class="card">
+
+    <form method="POST">
+
+        <label>Employee Name *</label>
+        <input type="text"
+               name="name"
+               value="{{ employee.name if employee else '' }}"
+               placeholder="Enter employee name"
+               required>
+
+        <label>Email Address *</label>
+        <input type="email"
+               name="email"
+               value="{{ employee.email if employee else '' }}"
+               placeholder="Enter email address"
+               required>
+
+        <label>Phone Number</label>
+        <input type="text"
+               name="phone"
+               value="{{ employee.phone if employee else '' }}"
+               placeholder="Enter phone number">
+
+        <label>Department</label>
+        <select name="department_id">
+
+            <option value="">Select Department</option>
+
+            {% for department in departments %}
+                <option value="{{ department.id }}"
+                    {% if employee and employee.department_id == department.id %}
+                        selected
+                    {% endif %}>
+                    {{ department.name }}
+                </option>
+            {% endfor %}
+
+        </select>
+
+        <label>Designation</label>
+        <input type="text"
+               name="designation"
+               value="{{ employee.designation if employee else '' }}"
+               placeholder="Enter designation">
+
+        <button type="submit" class="button">
+            Save Employee
+        </button>
+
+        <a href="/employees" class="button danger">
+            Cancel
+        </a>
+
+    </form>
+
+</div>
+
+{% endblock %}
