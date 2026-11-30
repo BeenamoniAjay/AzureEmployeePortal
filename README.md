@@ -135,22 +135,23 @@ The project is designed to avoid paid Azure resources. Other Azure services and 
 - Expand Azure monitoring.
 - Explore Azure networking and access control.
 
-## Application Screenshots
-
-### Dashboard
-![Dashboard](screenshots/dashboard.png)
-
-### Employee List
-![Employee List](screenshots/employees.png)
-
-### Add Employee
-![Add Employee](screenshots/add-employee.png)
-
-### Azure Deployment
-![Azure Deployment](screenshots/azure-deployment.png)
-
 ## Author
 
 **Beemanoni Ajay**
 
 GitHub: https://github.com/BeemanoniAjay
+
+
+## Application Screenshots
+
+### Dashboard
+![Dashboard](screenshots/Screenshot%20%28550%29.png)
+
+### Employee Management
+![Employee Management](screenshots/Screenshot%20%28551%29.png)
+
+### Add / Edit Employee
+![Add Employee](screenshots/Screenshot%20%28552%29.png)
+
+### Azure Hosted Application
+![Azure Application](screenshots/Screenshot%20%28553%29.png)
